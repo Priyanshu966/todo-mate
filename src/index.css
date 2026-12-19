@@ -23,6 +23,7 @@ body {
   min-width: 320px;
   min-height: 100vh;
   background: #f6f0e6;
+  font-family: "DM Sans", sans-serif;
 }
 button,
 input,
