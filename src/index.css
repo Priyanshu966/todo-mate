@@ -120,6 +120,7 @@ textarea:focus-visible {
   font-weight: 600;
   font-size: 13px;
   transition: 0.18s ease;
+  text-decoration: none;
 }
 .nav-link:hover {
   background: rgba(255, 255, 255, 0.09);

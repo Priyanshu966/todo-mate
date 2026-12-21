@@ -10,17 +10,28 @@ import {
   Sprout,
   StickyNote,
 } from "lucide-react";
+import { Link, NavLink } from "react-router";
 
 const Sidebar = () => {
   const mobileOpen = false;
   const active = "home";
   const links = [
-    { id: "home", label: "Home", icon: Home },
-    { id: "tasks", label: "My Tasks", icon: ListTodo },
-    { id: "notes", label: "Sticky Notes", icon: StickyNote },
-    { id: "upcoming", label: "Upcoming", icon: CalendarDays },
-    { id: "completed", label: "Completed", icon: CheckCircle2 },
-    { id: "analytics", label: "Analytics", icon: BarChart3 },
+    { id: "home", label: "Home", icon: Home, path: "/" },
+    { id: "tasks", label: "My Tasks", icon: ListTodo, path: "my-tasks" },
+    {
+      id: "notes",
+      label: "Sticky Notes",
+      icon: StickyNote,
+      path: "sticky-notes",
+    },
+    { id: "upcoming", label: "Upcoming", icon: CalendarDays, path: "upcoming" },
+    {
+      id: "completed",
+      label: "Completed",
+      icon: CheckCircle2,
+      path: "completed",
+    },
+    { id: "analytics", label: "Analytics", icon: BarChart3, path: "analytics" },
   ];
 
   return (
@@ -39,15 +50,17 @@ const Sidebar = () => {
         </div>
         <div className="sidebar-caption">WORKSPACE</div>
         <nav className="sidebar-nav" aria-label="Main navigation">
-          {links.map(({ id, label, icon: Icon }) => (
-            <button
+          {links.map(({ id, label, icon: Icon, path }) => (
+            <NavLink
               key={id}
-              className={`nav-link ${active === id ? "nav-active" : ""}`}
+              to={path}
+              className={({ isActive }) =>
+                isActive ? "nav-link nav-active" : "nav-link"
+              }
             >
               <Icon size={19} strokeWidth={2} />
               <span>{label}</span>
-              {id === "tasks" && <span className="nav-count"> </span>}
-            </button>
+            </NavLink>
           ))}
         </nav>
         <div className="sidebar-bottom">
@@ -60,12 +73,15 @@ const Sidebar = () => {
             </p>
             <Sparkles className="note-sparkle" size={16} />
           </div>
-          <button
-            className={`nav-link ${active === "settings" ? "nav-active" : ""}`}
+          <NavLink
+            to="settings"
+            className={({ isActive }) =>
+              isActive ? "nav-link nav-active" : "nav-link"
+            }
           >
             <Settings size={19} />
             <span>Settings</span>
-          </button>
+          </NavLink>
           <div className="sidebar-art" />
           <div className="sidebar-footer">
             <span className="tiny-leaf">✿</span> made for calmer days

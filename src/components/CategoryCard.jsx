@@ -1,41 +1,5 @@
 import { CATEGORIES } from "../utils/taskConstants";
-import {
-  Activity,
-  ArrowDownWideNarrow,
-  ArrowRight,
-  BarChart3,
-  CalendarDays,
-  Check,
-  CheckCheck,
-  CheckCircle2,
-  ChevronDown,
-  CircleHelp,
-  ClipboardList,
-  Clock3,
-  CloudSun,
-  Coffee,
-  Filter,
-  Folder,
-  GraduationCap,
-  Heart,
-  Home,
-  Laptop,
-  Leaf,
-  ListTodo,
-  LogOut,
-  Menu,
-  MoreHorizontal,
-  Pencil,
-  Plus,
-  Search,
-  Settings,
-  SlidersHorizontal,
-  Sparkles,
-  Sprout,
-  StickyNote,
-  Trash2,
-  X,
-} from "lucide-react";
+import { Folder, GraduationCap, Heart, Laptop } from "lucide-react";
 
 function CategoryIcon({ name, size = 15 }) {
   if (name === "Study") return <GraduationCap size={size} />;

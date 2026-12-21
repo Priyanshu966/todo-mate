@@ -6,6 +6,7 @@ import {
   Upcoming,
   Completed,
   Analytics,
+  Settings,
 } from "./pages/dashboard";
 import SharedLayout from "./pages/dashboard/SharedLayout";
 
@@ -20,6 +21,7 @@ function App() {
           <Route path="upcoming" element={<Upcoming />} />
           <Route path="completed" element={<Completed />} />
           <Route path="analytics" element={<Analytics />} />
+          <Route path="settings" element={<Settings />} />
         </Route>
       </Routes>
     </Router>

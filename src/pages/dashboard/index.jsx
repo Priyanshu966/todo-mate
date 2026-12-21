@@ -4,5 +4,6 @@ import StickyNotes from "./StickyNotes";
 import Upcoming from "./Upcoming";
 import Completed from "./Completed";
 import Analytics from "./Analytics";
+import Settings from "./Settings";
 
-export { Home, MyTasks, StickyNotes, Upcoming, Completed, Analytics };
+export { Home, MyTasks, StickyNotes, Upcoming, Completed, Analytics, Settings };

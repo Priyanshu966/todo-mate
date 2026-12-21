@@ -32,16 +32,7 @@ const SharedLayout = () => {
               )}
             </div>
           )}
-          <div className="dashboard-grid">
-            <div className="dashboard-main">
-              <Outlet />
-              <div className="dashboard-side">
-                <CategoryCard />
-                <OverviewCard />
-                <QuoteCard />
-              </div>
-            </div>
-          </div>
+          <Outlet />
         </div>
       </main>
     </div>
