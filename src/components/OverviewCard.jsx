@@ -1,12 +1,7 @@
 import { BarChart3, MoreHorizontal } from "lucide-react";
+import { dateOffset } from "../utils/date";
 
 const OverviewCard = () => {
-  const dateOffset = (offset) => {
-    const d = new Date();
-    d.setHours(12, 0, 0, 0);
-    d.setDate(d.getDate() + offset);
-    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-  };
   // array to be changed
   const tasks = [
     {

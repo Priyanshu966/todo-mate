@@ -1,3 +1,5 @@
+import { formatDate } from "../utils/date";
+
 import {
   CalendarDays,
   Check,
@@ -23,17 +25,6 @@ function CategoryIcon({ name, size = 15 }) {
   return <Heart size={size} />;
 }
 
-function formatDate(
-  value,
-  options = { month: "short", day: "numeric", year: "numeric" },
-) {
-  if (!value) return "No date";
-  const [year, month, day] = value.split("-").map(Number);
-  return new Date(year, month - 1, day, 12).toLocaleDateString(
-    "en-US",
-    options,
-  );
-}
 const TaskRow = ({ task, onToggle, onEdit, onDelete }) => {
   return (
     <article

@@ -1,3 +1,5 @@
+import { dateOffset } from "../../utils/date";
+
 import {
   CategoryCard,
   OverviewCard,
@@ -7,8 +9,6 @@ import {
 } from "../../components";
 
 const Home = () => {
-  const dateOffset = (date) => {};
-
   // Array to be changed
   const tasks = [
     {

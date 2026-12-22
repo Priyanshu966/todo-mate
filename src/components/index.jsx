@@ -9,6 +9,7 @@ import TaskRow from "./TaskRow";
 import TaskBoard from "./TaskBoard";
 import Filters from "./Filters";
 import UpcomingCard from "./UpcomingCard";
+import AuthScreen from "./AuthScreen";
 
 export {
   Header,
@@ -22,4 +23,5 @@ export {
   TaskBoard,
   Filters,
   UpcomingCard,
+  AuthScreen,
 };

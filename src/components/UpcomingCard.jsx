@@ -1,4 +1,24 @@
 import { ArrowRight, CalendarDays } from "lucide-react";
+import { formatDate } from "../utils/date";
+
+function daysUntil(value) {
+  if (!value) return null;
+  const [year, month, day] = value.split("-").map(Number);
+  const target = new Date(year, month - 1, day);
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  return Math.round((target - today) / 86400000);
+}
+
+function dueLabel(value) {
+  const n = daysUntil(value);
+  if (n === null) return "No deadline";
+  if (n === 0) return "Today";
+  if (n === 1) return "Tomorrow";
+  if (n === -1) return "Yesterday";
+  if (n < -1) return `${Math.abs(n)} days overdue`;
+  return `In ${n} days`;
+}
 
 const UpcomingCard = ({ tasks, onEdit, onNavigate }) => {
   const items = tasks

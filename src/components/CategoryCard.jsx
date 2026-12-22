@@ -1,5 +1,6 @@
 import { CATEGORIES } from "../utils/taskConstants";
 import { Folder, GraduationCap, Heart, Laptop } from "lucide-react";
+import { dateOffset } from "../utils/date";
 
 function CategoryIcon({ name, size = 15 }) {
   if (name === "Study") return <GraduationCap size={size} />;
@@ -8,12 +9,6 @@ function CategoryIcon({ name, size = 15 }) {
 }
 
 const CategoryCard = () => {
-  const dateOffset = (offset) => {
-    const d = new Date();
-    d.setHours(12, 0, 0, 0);
-    d.setDate(d.getDate() + offset);
-    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-  };
   // Array to be changed
   const tasks = [
     {

@@ -10,29 +10,12 @@ import {
   Sprout,
   StickyNote,
 } from "lucide-react";
-import { Link, NavLink } from "react-router";
+import { NavLink } from "react-router";
+import { links } from "../utils/links";
 
 const Sidebar = () => {
   const mobileOpen = false;
   const active = "home";
-  const links = [
-    { id: "home", label: "Home", icon: Home, path: "/" },
-    { id: "tasks", label: "My Tasks", icon: ListTodo, path: "my-tasks" },
-    {
-      id: "notes",
-      label: "Sticky Notes",
-      icon: StickyNote,
-      path: "sticky-notes",
-    },
-    { id: "upcoming", label: "Upcoming", icon: CalendarDays, path: "upcoming" },
-    {
-      id: "completed",
-      label: "Completed",
-      icon: CheckCircle2,
-      path: "completed",
-    },
-    { id: "analytics", label: "Analytics", icon: BarChart3, path: "analytics" },
-  ];
 
   return (
     <>
