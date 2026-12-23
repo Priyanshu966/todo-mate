@@ -1,40 +1,5 @@
-import {
-  Activity,
-  ArrowDownWideNarrow,
-  ArrowRight,
-  BarChart3,
-  CalendarDays,
-  Check,
-  CheckCheck,
-  CheckCircle2,
-  ChevronDown,
-  CircleHelp,
-  ClipboardList,
-  Clock3,
-  CloudSun,
-  Coffee,
-  Filter,
-  Folder,
-  GraduationCap,
-  Heart,
-  Home,
-  Laptop,
-  Leaf,
-  ListTodo,
-  LogOut,
-  Menu,
-  MoreHorizontal,
-  Pencil,
-  Plus,
-  Search,
-  Settings,
-  SlidersHorizontal,
-  Sparkles,
-  Sprout,
-  StickyNote,
-  Trash2,
-  X,
-} from "lucide-react";
+import { LogOut, Menu } from "lucide-react";
+import { useDispatch } from "react-redux";
 
 const Header = () => {
   const today = new Date();

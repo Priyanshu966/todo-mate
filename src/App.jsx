@@ -9,8 +9,8 @@ import {
   Settings,
 } from "./pages/dashboard";
 import SharedLayout from "./pages/dashboard/SharedLayout";
-import { ProtectedRoute } from "./pages";
-import Landing from "./pages/Landing";
+
+import { PublicRoute, Landing, ProtectedRoute } from "./pages";
 
 function App() {
   return (
@@ -32,7 +32,14 @@ function App() {
           <Route path="analytics" element={<Analytics />} />
           <Route path="settings" element={<Settings />} />
         </Route>
-        <Route path="landing" element={<Landing />} />
+        <Route
+          path="landing"
+          element={
+            <PublicRoute>
+              <Landing />
+            </PublicRoute>
+          }
+        />
       </Routes>
     </Router>
   );

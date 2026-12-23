@@ -126,27 +126,9 @@ const Home = () => {
       <div className="dashboard-grid">
         <div className="dashboard-main">
           <TaskBoard
-            tasks={tasks}
-            filteredTasks={filteredTasks}
-            activeTab={activeTab}
-            setActiveTab={(tab) => {
-              setActiveTab(tab);
-              if (activeView === "completed" && tab !== "Completed")
-                setActiveView("tasks");
-            }}
             onToggle={toggleTask}
             onEdit={openEdit}
             onDelete={deleteTask}
-            filters={{
-              search,
-              setSearch,
-              priorityFilter,
-              setPriorityFilter,
-              categoryFilter,
-              setCategoryFilter,
-              sort,
-              setSort,
-            }}
           />
         </div>
         <div className="dashboard-side">

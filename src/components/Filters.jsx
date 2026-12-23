@@ -7,17 +7,19 @@ import {
   Search,
   X,
 } from "lucide-react";
+import { useSelector } from "react-redux";
 
-const Filters = ({
-  search,
-  setSearch,
-  priorityFilter,
-  setPriorityFilter,
-  categoryFilter,
-  setCategoryFilter,
-  sort,
-  setSort,
-}) => {
+const Filters = () => {
+  const {
+    search,
+    setSearch,
+    priorityFilter,
+    setPriorityFilter,
+    categoryFilter,
+    setCategoryFilter,
+    sort,
+    setSort,
+  } = useSelector((store) => store.tasks);
   return (
     <div className="filter-bar">
       <div className="search-wrap">

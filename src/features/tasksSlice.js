@@ -3,6 +3,11 @@ import { getItemsFromLocalStorage } from "../utils/localStorage";
 
 const initialState = {
   tasks: getItemsFromLocalStorage("tasks"),
+  activeTab: "ALL",
+  search: "",
+  priorityFilter: "ALL",
+  categoryFilter: "ALL",
+  sort: "date",
 };
 
 const tasksSlice = createSlice({
@@ -15,7 +20,10 @@ const tasksSlice = createSlice({
     removeTasks: (state) => {
       state.tasks = [];
     },
+    setActiveTab: (state, action) => {
+      state.activeTab = action.payload.toUpperCase();
+    },
   },
 });
-export const { setTasks, removeTasks } = tasksSlice.actions;
+export const { setTasks, removeTasks, setActiveTab } = tasksSlice.actions;
 export default tasksSlice.reducer;

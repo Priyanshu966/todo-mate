@@ -1,18 +1,18 @@
 import TaskRow from "./TaskRow";
 import Filters from "./Filters";
 import { Leaf, Sprout } from "lucide-react";
+import { useSelector, useDispatch } from "react-redux";
+import { PRIORITIES } from "../utils/taskConstants";
+import { useMemo } from "react";
+import { setActiveTab } from "../features/tasksSlice";
 
-const TaskBoard = ({
-  tasks,
-  filteredTasks,
-  activeTab,
-  setActiveTab,
-  onToggle,
-  onEdit,
-  onDelete,
-  filters,
-  setFilters,
-}) => {
+const TaskBoard = ({ onToggle, onEdit, onDelete }) => {
+  const dispatch = useDispatch();
+
+  const { tasks, activeTab, search, priorityFilter, categoryFilter, sort } =
+    useSelector((store) => store.tasks);
+  const { activeView } = useSelector((store) => store.user);
+
   const tabs = [
     { value: "All", label: "All tasks", count: tasks.length },
     {
@@ -31,6 +31,62 @@ const TaskBoard = ({
       count: tasks.filter((t) => t.status === "Completed").length,
     },
   ];
+
+  const filteredTasks = useMemo(() => {
+    let result = [...tasks];
+    if (activeView === "UPCOMING") {
+      result = result.filter(
+        (task) => task.status.toUpperCase() !== "COMPLETED",
+      );
+    }
+
+    if (activeView === "COMPLETED" || activeTab === "COMPLETED") {
+      result = result.filter(
+        (task) => task.status.toUpperCase() === "COMPLETED",
+      );
+    } else if (activeView !== "UPCOMING" && activeTab != "ALL") {
+      result = result.filter((task) => task.status.toUpperCase() === activeTab);
+    }
+
+    if (priorityFilter !== "ALL") {
+      result = result.filter(
+        (task) => task.priority.toUpperCase() === priorityFilter,
+      );
+    }
+
+    if (categoryFilter !== "ALL") {
+      result = result.filter(
+        (task) => task.category.toUpperCase() === categoryFilter,
+      );
+    }
+
+    const q = search.trim().toLowerCase();
+    if (q)
+      result = result.filter((t) =>
+        `${t.title} ${t.description} ${t.category}`.toLowerCase().includes(q),
+      );
+    if (sort === "date")
+      result.sort((a, b) =>
+        (a.dueDate || "9999").localeCompare(b.dueDate || "9999"),
+      );
+    if (sort === "priority")
+      result.sort(
+        (a, b) =>
+          PRIORITIES.indexOf(a.priority) - PRIORITIES.indexOf(b.priority),
+      );
+    if (sort === "newest") result.sort((a, b) => b.createdAt - a.createdAt);
+    if (sort === "alphabetical")
+      result.sort((a, b) => a.title.localeCompare(b.title));
+    return result;
+  }, [
+    tasks,
+    activeView,
+    activeTab,
+    priorityFilter,
+    categoryFilter,
+    search,
+    sort,
+  ]);
 
   return (
     <section className="panel task-board">
@@ -54,15 +110,17 @@ const TaskBoard = ({
             role="tab"
             aria-selected={activeTab === tab.value}
             key={tab.value}
-            className={activeTab === tab.value ? "tab-active" : ""}
-            onClick={() => setActiveTab(tab.value)}
+            className={
+              activeTab === tab.value.toUpperCase() ? "tab-active" : ""
+            }
+            onClick={() => dispatch(setActiveTab(tab.value))}
           >
             {tab.label}
             <span>{tab.count}</span>
           </button>
         ))}
       </div>
-      <Filters {...filters} />
+      <Filters />
       <div className="task-list">
         {filteredTasks.length ? (
           filteredTasks.map((task) => (
