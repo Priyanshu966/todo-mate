@@ -1,32 +1,41 @@
 import { useState } from "react";
-
+import { useSelector, useDispatch } from "react-redux";
 import { Pencil, Plus, SlidersHorizontal } from "lucide-react";
+import { setModalOpen } from "../features/userSlice";
+import { addSingleTask } from "../features/tasksSlice";
+import { dateOffset } from "../utils/date";
 
 const QuickAdd = () => {
+  const { isDemo, modalOpen } = useSelector((store) => store.user);
+
+  const dispatch = useDispatch();
+
+  // State
   const [title, setTitle] = useState("");
-  const [priority, setPriority] = useState("Medium");
-  const [dueDate, setDueDate] = useState("");
-  const [category, setCategory] = useState("Study");
-  const [showMore, setShowMore] = useState(false);
+
   function submit(e) {
     e.preventDefault();
     if (!title.trim()) {
       onAdvanced();
       return;
     }
-    onAdd({
-      title: title.trim(),
-      priority,
-      dueDate: dueDate || dateOffset(1),
-      category,
-      status: "Pending",
-      description: "",
-    });
+
+    if (isDemo) {
+      dispatch(
+        addSingleTask({
+          id: crypto.randomUUID(),
+          title: title,
+          priority: "MEDIUM",
+          dueDate: dateOffset(1),
+          category: "STUDY",
+          status: "PENDING",
+          description: "",
+          createdAt: Date.now(),
+        }),
+      );
+    }
+
     setTitle("");
-    setDueDate("");
-    setPriority("Medium");
-    setCategory("Study");
-    setShowMore(false);
   }
 
   //Functions to create
@@ -34,7 +43,7 @@ const QuickAdd = () => {
   const onAdvanced = () => {};
   return (
     <form
-      className={`quick-add ${showMore ? "quick-add-expanded" : ""}`}
+      className={`quick-add ${modalOpen ? "quick-add-expanded" : ""}`}
       onSubmit={submit}
     >
       <div className="quick-main">
@@ -51,7 +60,7 @@ const QuickAdd = () => {
         <button
           type="button"
           className="quick-more"
-          onClick={() => setShowMore((v) => !v)}
+          onClick={() => dispatch(setModalOpen(true))}
           title="More task options"
         >
           <SlidersHorizontal size={18} />
@@ -62,40 +71,6 @@ const QuickAdd = () => {
           <span>Add task</span>
         </button>
       </div>
-      {showMore && (
-        <div className="quick-options">
-          <label>
-            Priority
-            <select
-              value={priority}
-              onChange={(e) => setPriority(e.target.value)}
-            >
-              {PRIORITIES.map((p) => (
-                <option key={p}>{p}</option>
-              ))}
-            </select>
-          </label>
-          <label>
-            Category
-            <select
-              value={category}
-              onChange={(e) => setCategory(e.target.value)}
-            >
-              {CATEGORIES.map((c) => (
-                <option key={c}>{c}</option>
-              ))}
-            </select>
-          </label>
-          <label>
-            Deadline
-            <input
-              type="date"
-              value={dueDate}
-              onChange={(e) => setDueDate(e.target.value)}
-            />
-          </label>
-        </div>
-      )}
     </form>
   );
 };

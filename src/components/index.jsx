@@ -10,6 +10,7 @@ import TaskBoard from "./TaskBoard";
 import Filters from "./Filters";
 import UpcomingCard from "./UpcomingCard";
 import AuthScreen from "./AuthScreen";
+import TaskModal from "./TaskModal";
 
 export {
   Header,
@@ -24,4 +25,5 @@ export {
   Filters,
   UpcomingCard,
   AuthScreen,
+  TaskModal,
 };

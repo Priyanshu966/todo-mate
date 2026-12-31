@@ -1,7 +1,12 @@
 import { LogOut, Menu } from "lucide-react";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import { logoutUser } from "../features/userSlice";
+import { removeTasks } from "../features/tasksSlice";
 
 const Header = () => {
+  const { user } = useSelector((store) => store.user);
+  const dispatch = useDispatch();
+
   const today = new Date();
   const date = today.toLocaleDateString("en-US", {
     weekday: "long",
@@ -14,8 +19,10 @@ const Header = () => {
   const onMenu = () => {};
   const total = 4;
   const completed = 3;
-  const user = {};
-  const onLogout = () => {};
+  const onLogout = () => {
+    dispatch(logoutUser());
+    dispatch(removeTasks());
+  };
 
   return (
     <header className="hero-header">
@@ -57,7 +64,7 @@ const Header = () => {
         </div>
         <button
           className="profile-logout"
-          onClick={onLogout}
+          onClick={() => onLogout()}
           aria-label="Sign out"
           title="Sign out"
         >

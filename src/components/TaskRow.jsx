@@ -25,19 +25,23 @@ function CategoryIcon({ name, size = 15 }) {
   return <Heart size={size} />;
 }
 
-const TaskRow = ({ task, onToggle, onEdit, onDelete }) => {
+const TaskRow = ({ task }) => {
+  // fUNCTIONS TO CREATE
+  const onToggle = () => {};
+  const onEdit = () => {};
+  const onDelete = () => {};
   return (
     <article
-      className={`task-row ${task.status === "Completed" ? "task-done" : ""}`}
+      className={`task-row ${task.status === "COMPLETED" ? "task-done" : ""}`}
     >
       <button
-        className={`task-check ${task.status === "Completed" ? "checked" : ""}`}
+        className={`task-check ${task.status === "COMPLETED" ? "checked" : ""}`}
         onClick={() => onToggle(task)}
         aria-label={
-          task.status === "Completed" ? "Mark as pending" : "Mark as completed"
+          task.status === "COMPLETED" ? "Mark as pending" : "Mark as completed"
         }
       >
-        {task.status === "Completed" && <Check size={15} strokeWidth={3} />}
+        {task.status === "COMPLETED" && <Check size={15} strokeWidth={3} />}
       </button>
       <div className="task-copy">
         <button className="task-title" onClick={() => onEdit(task)}>

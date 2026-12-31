@@ -1,4 +1,7 @@
 import { Outlet } from "react-router";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+
 import {
   CategoryCard,
   Header,
@@ -6,9 +9,13 @@ import {
   QuickAdd,
   QuoteCard,
   Sidebar,
+  TaskModal,
 } from "../../components";
+import { useSelector } from "react-redux";
 
 const SharedLayout = () => {
+  const { modalOpen } = useSelector((store) => store.user);
+
   // Functions to be implemented
   const viewTitle = "My tasks";
   const activeView = "mytasks";
@@ -35,6 +42,14 @@ const SharedLayout = () => {
           <Outlet />
         </div>
       </main>
+      {modalOpen && <TaskModal />}
+      <ToastContainer
+        position="bottom-right"
+        autoClose={3000}
+        theme="colored"
+        newestOnTop
+        toastClassName="toast"
+      />
     </div>
   );
 };

@@ -1,5 +1,10 @@
-import { createSlice } from "@reduxjs/toolkit";
-import { getItemsFromLocalStorage } from "../utils/localStorage";
+import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
+import {
+  getItemsFromLocalStorage,
+  setItemsToLocalStorage,
+} from "../utils/localStorage";
+import { axiosInstance } from "../utils/axios";
+import { demoTasks } from "../utils/demo";
 
 const initialState = {
   tasks: getItemsFromLocalStorage("tasks"),
@@ -8,7 +13,33 @@ const initialState = {
   priorityFilter: "ALL",
   categoryFilter: "ALL",
   sort: "date",
+  modalTask: null,
+  newTaskStatus: "PENDING",
 };
+
+export const getAllTasks = createAsyncThunk(
+  "tasks/getAllTasks",
+  async (_, thunkAPI) => {
+    try {
+      const response = await axiosInstance.get("/tasks");
+      return response.data;
+    } catch (error) {
+      return thunkAPI.rejectWithValue(error.response?.data || error.message);
+    }
+  },
+);
+
+export const addTask = createAsyncThunk(
+  "tasks/addTask",
+  async (task, thunkAPI) => {
+    try {
+      const response = await axiosInstance.post("/tasks", task);
+      return response.data;
+    } catch (error) {
+      return thunkAPI.rejectWithValue(error.response?.data || error.message);
+    }
+  },
+);
 
 const tasksSlice = createSlice({
   name: "tasks",
@@ -16,14 +47,43 @@ const tasksSlice = createSlice({
   reducers: {
     setTasks: (state, action) => {
       state.tasks = action.payload;
+      setItemsToLocalStorage("tasks", action.payload);
     },
     removeTasks: (state) => {
+      setItemsToLocalStorage("tasks", []);
       state.tasks = [];
     },
     setActiveTab: (state, action) => {
       state.activeTab = action.payload.toUpperCase();
     },
+    addSingleTask: (state, action) => {
+      state.tasks = [...state.tasks, action.payload];
+      setItemsToLocalStorage("tasks", state.tasks);
+    },
+    setModalTask: (state, action) => {
+      state.modalTask = action.task;
+    },
+  },
+  extraReducers: (builder) => {
+    builder
+      .addCase(getAllTasks.pending, (state) => {})
+      .addCase(getAllTasks.fulfilled, (state, { payload }) => {
+        state.tasks = payload.tasks;
+      })
+      .addCase(getAllTasks.rejected, (state, { payload }) => {})
+
+      .addCase(addTask.pending, (state) => {})
+      .addCase(addTask.fulfilled, (state, { payload }) => {
+        state.tasks = [...state, payload.task];
+      })
+      .addCase(addTask.rejected, (state, { payload }) => {});
   },
 });
-export const { setTasks, removeTasks, setActiveTab } = tasksSlice.actions;
+export const {
+  setTasks,
+  removeTasks,
+  setActiveTab,
+  addSingleTask,
+  setModalTask,
+} = tasksSlice.actions;
 export default tasksSlice.reducer;

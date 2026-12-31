@@ -123,15 +123,7 @@ const TaskBoard = ({ onToggle, onEdit, onDelete }) => {
       <Filters />
       <div className="task-list">
         {filteredTasks.length ? (
-          filteredTasks.map((task) => (
-            <TaskRow
-              key={task.id}
-              task={task}
-              onToggle={onToggle}
-              onEdit={onEdit}
-              onDelete={onDelete}
-            />
-          ))
+          filteredTasks.map((task) => <TaskRow key={task.id} task={task} />)
         ) : (
           <div className="empty-state">
             <div className="empty-illustration">

@@ -1,3 +1,3 @@
-export const CATEGORIES = ["Study", "Work", "Personal"];
-export const PRIORITIES = ["High", "Medium", "Low"];
-export const STATUSES = ["Pending", "In Progress", "Completed"];
+export const CATEGORIES = ["STUDY", "WORK", "PERSONAL"];
+export const PRIORITIES = ["HIGH", "MEDIUM", "LOW"];
+export const STATUSES = ["PENDING", "IN PROGRESS", "COMPLETED"];

@@ -2,9 +2,10 @@ import { useState } from "react";
 import { useDispatch } from "react-redux";
 import { demoTasks, demoUser } from "../utils/demo";
 import { setItemsToLocalStorage } from "../utils/localStorage";
-import { loginUser } from "../features/userSlice";
+import { loginDemoUser } from "../features/userSlice";
 import { setTasks } from "../features/tasksSlice";
 import { useNavigate } from "react-router";
+import { registerUser } from "../features/userSlice";
 
 const AuthScreen = ({ onAuthenticate }) => {
   const dispatch = useDispatch();
@@ -19,13 +20,15 @@ const AuthScreen = ({ onAuthenticate }) => {
   const [busy, setBusy] = useState(false);
   const isSignup = mode === "signup";
 
-  const submit = () => {};
+  const submit = (e) => {
+    e.preventDefault();
+    dispatch(registerUser({ name: name, email: email, password: password }));
+  };
 
   const onDemo = () => {
-    dispatch(loginUser(demoUser));
+    dispatch(loginDemoUser(demoUser));
     setItemsToLocalStorage("user", demoUser);
     dispatch(setTasks(demoTasks));
-    setItemsToLocalStorage("tasks", demoTasks);
     navigate("/");
   };
   return (
@@ -63,7 +66,7 @@ const AuthScreen = ({ onAuthenticate }) => {
             Create account
           </button>
         </div>
-        <form className="auth-form" onSubmit={submit}>
+        <form className="auth-form" onSubmit={(e) => submit(e)}>
           {isSignup && (
             <label className="auth-field">
               Your name

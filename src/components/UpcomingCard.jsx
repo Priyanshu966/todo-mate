@@ -22,7 +22,7 @@ function dueLabel(value) {
 
 const UpcomingCard = ({ tasks, onEdit, onNavigate }) => {
   const items = tasks
-    .filter((t) => t.status !== "Completed" && t.dueDate)
+    .filter((t) => t.status !== "COMPLETED" && t.dueDate)
     .sort((a, b) => a.dueDate.localeCompare(b.dueDate))
     .slice(0, 2);
 
