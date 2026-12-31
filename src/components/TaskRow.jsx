@@ -1,4 +1,6 @@
 import { formatDate } from "../utils/date";
+import { useSelector, useDispatch } from "react-redux";
+import { updateDemoTask } from "../features/tasksSlice";
 
 import {
   CalendarDays,
@@ -26,8 +28,17 @@ function CategoryIcon({ name, size = 15 }) {
 }
 
 const TaskRow = ({ task }) => {
+  const dispatch = useDispatch();
+
   // fUNCTIONS TO CREATE
-  const onToggle = () => {};
+  const onToggle = () => {
+    const newTask = {
+      ...task,
+      status: task.status === "COMPLETED" ? "PENDING" : "COMPLETED",
+    };
+
+    dispatch(updateDemoTask(newTask));
+  };
   const onEdit = () => {};
   const onDelete = () => {};
   return (
@@ -36,7 +47,7 @@ const TaskRow = ({ task }) => {
     >
       <button
         className={`task-check ${task.status === "COMPLETED" ? "checked" : ""}`}
-        onClick={() => onToggle(task)}
+        onClick={() => onToggle()}
         aria-label={
           task.status === "COMPLETED" ? "Mark as pending" : "Mark as completed"
         }

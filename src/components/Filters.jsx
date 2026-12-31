@@ -1,5 +1,11 @@
 import { PRIORITIES, CATEGORIES } from "../utils/taskConstants";
 import {
+  setPriorityFilter,
+  setCategoryFilter,
+  setSearch,
+  setSort,
+} from "../features/tasksSlice";
+import {
   ArrowDownWideNarrow,
   ChevronDown,
   Filter,
@@ -7,31 +13,31 @@ import {
   Search,
   X,
 } from "lucide-react";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+
+const capitalize = (str) =>
+  str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
 
 const Filters = () => {
-  const {
-    search,
-    setSearch,
-    priorityFilter,
-    setPriorityFilter,
-    categoryFilter,
-    setCategoryFilter,
-    sort,
-    setSort,
-  } = useSelector((store) => store.tasks);
+  const dispatch = useDispatch();
+  const { search, priorityFilter, categoryFilter, sort } = useSelector(
+    (store) => store.tasks,
+  );
   return (
     <div className="filter-bar">
       <div className="search-wrap">
         <Search size={17} />
         <input
           value={search}
-          onChange={(e) => setSearch(e.target.value)}
+          onChange={(e) => dispatch(setSearch(e.target.value))}
           placeholder="Search your tasks..."
           aria-label="Search tasks"
         />
         {search && (
-          <button onClick={() => setSearch("")} aria-label="Clear search">
+          <button
+            onClick={() => dispatch(setSearch(""))}
+            aria-label="Clear search"
+          >
             <X size={15} />
           </button>
         )}
@@ -40,13 +46,13 @@ const Filters = () => {
         <label className="filter-select">
           <Filter size={15} />
           <select
-            value={priorityFilter}
-            onChange={(e) => setPriorityFilter(e.target.value)}
+            value={capitalize(priorityFilter)}
+            onChange={(e) => dispatch(setPriorityFilter(e.target.value))}
             aria-label="Filter by priority"
           >
             <option value="All">Priority</option>
             {PRIORITIES.map((p) => (
-              <option key={p}>{p}</option>
+              <option key={p}>{capitalize(p)}</option>
             ))}
           </select>
           <ChevronDown size={14} />
@@ -54,13 +60,13 @@ const Filters = () => {
         <label className="filter-select">
           <Folder size={15} />
           <select
-            value={categoryFilter}
-            onChange={(e) => setCategoryFilter(e.target.value)}
+            value={capitalize(categoryFilter)}
+            onChange={(e) => dispatch(setCategoryFilter(e.target.value))}
             aria-label="Filter by category"
           >
             <option value="All">Category</option>
             {CATEGORIES.map((c) => (
-              <option key={c}>{c}</option>
+              <option key={c}>{capitalize(c)}</option>
             ))}
           </select>
           <ChevronDown size={14} />
@@ -69,7 +75,7 @@ const Filters = () => {
           <ArrowDownWideNarrow size={15} />
           <select
             value={sort}
-            onChange={(e) => setSort(e.target.value)}
+            onChange={(e) => dispatch(setSort(e.target.value))}
             aria-label="Sort tasks"
           >
             <option value="date">Due date</option>

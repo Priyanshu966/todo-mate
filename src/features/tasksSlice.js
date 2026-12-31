@@ -5,6 +5,7 @@ import {
 } from "../utils/localStorage";
 import { axiosInstance } from "../utils/axios";
 import { demoTasks } from "../utils/demo";
+import { act } from "react";
 
 const initialState = {
   tasks: getItemsFromLocalStorage("tasks"),
@@ -63,6 +64,24 @@ const tasksSlice = createSlice({
     setModalTask: (state, action) => {
       state.modalTask = action.task;
     },
+    updateDemoTask: (state, action) => {
+      state.tasks = state.tasks.map((task) => {
+        return task.id === action.payload.id ? action.payload : task;
+      });
+      setItemsToLocalStorage("tasks", state.tasks);
+    },
+    setSearch: (state, action) => {
+      state.search = action.payload;
+    },
+    setPriorityFilter: (state, action) => {
+      state.priorityFilter = action.payload.toUpperCase();
+    },
+    setCategoryFilter: (state, action) => {
+      state.categoryFilter = action.payload.toUpperCase();
+    },
+    setSort: (state, action) => {
+      state.sort = action.payload;
+    },
   },
   extraReducers: (builder) => {
     builder
@@ -85,5 +104,11 @@ export const {
   setActiveTab,
   addSingleTask,
   setModalTask,
+  updateDemoTask,
+  setCategoryFilter,
+  setPriorityFilter,
+  setSearch,
+  setSort,
 } = tasksSlice.actions;
+
 export default tasksSlice.reducer;

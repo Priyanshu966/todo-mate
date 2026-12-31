@@ -18,17 +18,17 @@ const TaskBoard = ({ onToggle, onEdit, onDelete }) => {
     {
       value: "Pending",
       label: "To do",
-      count: tasks.filter((t) => t.status === "Pending").length,
+      count: tasks.filter((t) => t.status === "PENDING").length,
     },
     {
       value: "In Progress",
       label: "In progress",
-      count: tasks.filter((t) => t.status === "In Progress").length,
+      count: tasks.filter((t) => t.status === "IN_PROGRESS").length,
     },
     {
       value: "Completed",
       label: "Done",
-      count: tasks.filter((t) => t.status === "Completed").length,
+      count: tasks.filter((t) => t.status === "COMPLETED").length,
     },
   ];
 

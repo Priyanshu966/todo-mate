@@ -5,6 +5,7 @@ import { removeTasks } from "../features/tasksSlice";
 
 const Header = () => {
   const { user } = useSelector((store) => store.user);
+  const { tasks } = useSelector((store) => store.tasks);
   const dispatch = useDispatch();
 
   const today = new Date();
@@ -17,8 +18,8 @@ const Header = () => {
   // functions to be implemented
 
   const onMenu = () => {};
-  const total = 4;
-  const completed = 3;
+  const total = tasks.length;
+  const completed = tasks.filter((task) => task.status === "COMPLETED").length;
   const onLogout = () => {
     dispatch(logoutUser());
     dispatch(removeTasks());
