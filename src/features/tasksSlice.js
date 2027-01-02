@@ -120,7 +120,7 @@ const tasksSlice = createSlice({
       .addCase(getAllTasks.pending, (state) => {})
       .addCase(getAllTasks.fulfilled, (state, { payload }) => {
         state.tasks = payload;
-        setItemsToLocalStorage(state.tasks);
+        setItemsToLocalStorage("tasks", state.tasks);
       })
       .addCase(getAllTasks.rejected, (state, { payload }) => {})
 

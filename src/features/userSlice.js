@@ -13,7 +13,6 @@ const initialState = {
   user: user,
   token: token,
   isDemo: user?.isDemo ?? false,
-  activeView: "landing",
   modalOpen: false,
   mobileOpen: false,
   editTask: false,

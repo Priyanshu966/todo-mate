@@ -6,7 +6,7 @@ import { PRIORITIES } from "../utils/taskConstants";
 import { useMemo } from "react";
 import { setActiveTab } from "../features/tasksSlice";
 
-const TaskBoard = ({ onToggle, onEdit, onDelete }) => {
+const TaskBoard = () => {
   const dispatch = useDispatch();
 
   const { tasks, activeTab, search, priorityFilter, categoryFilter, sort } =
@@ -23,7 +23,7 @@ const TaskBoard = ({ onToggle, onEdit, onDelete }) => {
     {
       value: "In Progress",
       label: "In progress",
-      count: tasks.filter((t) => t.status === "IN_PROGRESS").length,
+      count: tasks.filter((t) => t.status === "IN PROGRESS").length,
     },
     {
       value: "Completed",

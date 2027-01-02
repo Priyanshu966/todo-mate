@@ -5,9 +5,9 @@ import { setItemsToLocalStorage } from "../utils/localStorage";
 import { loginDemoUser } from "../features/userSlice";
 import { setTasks, getAllTasks } from "../features/tasksSlice";
 import { useNavigate } from "react-router";
-import { registerUser } from "../features/userSlice";
+import { registerUser, loginUser } from "../features/userSlice";
 
-const AuthScreen = ({ onAuthenticate }) => {
+const AuthScreen = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
@@ -20,10 +20,20 @@ const AuthScreen = ({ onAuthenticate }) => {
   const [busy, setBusy] = useState(false);
   const isSignup = mode === "signup";
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
-    dispatch(registerUser({ name: name, email: email, password: password }));
-    dispatch(getAllTasks());
+
+    try {
+      if (mode === "signup") {
+        await dispatch(registerUser({ name, email, password })).unwrap();
+      } else {
+        await dispatch(loginUser({ email, password })).unwrap();
+      }
+
+      await dispatch(getAllTasks()).unwrap();
+    } catch (error) {
+      console.error(error);
+    }
   };
 
   const onDemo = () => {

@@ -1,6 +1,7 @@
 import { Outlet } from "react-router";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { useLocation } from "react-router";
 
 import {
   CategoryCard,
@@ -16,9 +17,22 @@ import { useSelector } from "react-redux";
 const SharedLayout = () => {
   const { modalOpen } = useSelector((store) => store.user);
 
+  const location = useLocation();
+
+  const activeView =
+    location.pathname.split("/").filter(Boolean).pop() || "home";
+
+  const viewMsg = {
+    home: "Your Dashboard",
+    "my-tasks": "Manage Your Tasks",
+    upcoming: "Upcoming Tasks",
+    completed: "Completed Tasks",
+    settings: "Manage Settings",
+  };
+
   // Functions to be implemented
-  const viewTitle = "My tasks";
-  const activeView = "mytasks";
+  const viewTitle = viewMsg[activeView];
+
   return (
     <div className="app-shell">
       <Sidebar />

@@ -11,6 +11,7 @@ import Filters from "./Filters";
 import UpcomingCard from "./UpcomingCard";
 import AuthScreen from "./AuthScreen";
 import TaskModal from "./TaskModal";
+import StickyNoteCard from "./StickyNoteCard";
 
 export {
   Header,
@@ -26,4 +27,5 @@ export {
   UpcomingCard,
   AuthScreen,
   TaskModal,
+  StickyNoteCard,
 };

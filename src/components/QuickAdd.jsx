@@ -50,7 +50,6 @@ const QuickAdd = () => {
   }
 
   //Functions to create
-  const onAdd = () => {};
   const onAdvanced = () => {};
   return (
     <form
