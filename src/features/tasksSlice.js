@@ -4,8 +4,6 @@ import {
   setItemsToLocalStorage,
 } from "../utils/localStorage";
 import { axiosInstance } from "../utils/axios";
-import { demoTasks } from "../utils/demo";
-import { act } from "react";
 
 const initialState = {
   tasks: getItemsFromLocalStorage("tasks"),
@@ -21,6 +19,8 @@ const initialState = {
 export const getAllTasks = createAsyncThunk(
   "tasks/getAllTasks",
   async (_, thunkAPI) => {
+    console.log("getAllTasks");
+
     try {
       const response = await axiosInstance.get("/tasks");
       return response.data;
@@ -35,6 +35,30 @@ export const addTask = createAsyncThunk(
   async (task, thunkAPI) => {
     try {
       const response = await axiosInstance.post("/tasks", task);
+      return response.data;
+    } catch (error) {
+      return thunkAPI.rejectWithValue(error.response?.data || error.message);
+    }
+  },
+);
+
+export const deleteTask = createAsyncThunk(
+  "tasks/deleteTask",
+  async (id, thunkAPI) => {
+    try {
+      const response = await axiosInstance.delete(`/tasks/${id}`);
+      return id;
+    } catch (error) {
+      return thunkAPI.rejectWithValue(error.response?.data || error.message);
+    }
+  },
+);
+
+export const updateTask = createAsyncThunk(
+  "tasks/updateTask",
+  async (task, thunkAPI) => {
+    try {
+      const response = await axiosInstance.put(`/tasks/${task.id}`, task);
       return response.data;
     } catch (error) {
       return thunkAPI.rejectWithValue(error.response?.data || error.message);
@@ -62,11 +86,17 @@ const tasksSlice = createSlice({
       setItemsToLocalStorage("tasks", state.tasks);
     },
     setModalTask: (state, action) => {
-      state.modalTask = action.task;
+      state.modalTask = action.payload;
     },
     updateDemoTask: (state, action) => {
       state.tasks = state.tasks.map((task) => {
         return task.id === action.payload.id ? action.payload : task;
+      });
+      setItemsToLocalStorage("tasks", state.tasks);
+    },
+    deleteDemoTask: (state, action) => {
+      state.tasks = state.tasks.filter((task) => {
+        return task.id !== action.payload.id;
       });
       setItemsToLocalStorage("tasks", state.tasks);
     },
@@ -85,17 +115,42 @@ const tasksSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder
+
+      // Extra reducer for getting all the tasks
       .addCase(getAllTasks.pending, (state) => {})
       .addCase(getAllTasks.fulfilled, (state, { payload }) => {
-        state.tasks = payload.tasks;
+        state.tasks = payload;
+        setItemsToLocalStorage(state.tasks);
       })
       .addCase(getAllTasks.rejected, (state, { payload }) => {})
 
+      // Extra reducer for adding task
       .addCase(addTask.pending, (state) => {})
       .addCase(addTask.fulfilled, (state, { payload }) => {
-        state.tasks = [...state, payload.task];
+        state.tasks = [...state.tasks, payload];
+        setItemsToLocalStorage("tasks", state.tasks);
       })
-      .addCase(addTask.rejected, (state, { payload }) => {});
+      .addCase(addTask.rejected, (state, { payload }) => {})
+
+      // Extra reducer for deleting task
+      .addCase(deleteTask.pending, (state) => {})
+      .addCase(deleteTask.fulfilled, (state, { payload }) => {
+        state.tasks = state.tasks.filter((task) => {
+          return task.id !== payload;
+        });
+        setItemsToLocalStorage("tasks", state.tasks);
+      })
+      .addCase(deleteTask.rejected, (state, { payload }) => {})
+
+      // Extra reducer for updating task
+      .addCase(updateTask.pending, (state) => {})
+      .addCase(updateTask.fulfilled, (state, { payload }) => {
+        state.tasks = state.tasks.map((task) => {
+          return task.id === payload.id ? payload : task;
+        });
+        setItemsToLocalStorage("tasks", state.tasks);
+      })
+      .addCase(updateTask.rejected, (state, { payload }) => {});
   },
 });
 export const {
@@ -109,6 +164,7 @@ export const {
   setPriorityFilter,
   setSearch,
   setSort,
+  deleteDemoTask,
 } = tasksSlice.actions;
 
 export default tasksSlice.reducer;

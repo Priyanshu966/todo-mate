@@ -1,6 +1,18 @@
 import { formatDate } from "../utils/date";
 import { useSelector, useDispatch } from "react-redux";
-import { updateDemoTask } from "../features/tasksSlice";
+import {
+  updateDemoTask,
+  deleteDemoTask,
+  setModalTask,
+  deleteTask,
+  updateTask,
+} from "../features/tasksSlice";
+
+import {
+  setEditTask,
+  setMobileOpen,
+  setModalOpen,
+} from "../features/userSlice";
 
 import {
   CalendarDays,
@@ -29,6 +41,7 @@ function CategoryIcon({ name, size = 15 }) {
 
 const TaskRow = ({ task }) => {
   const dispatch = useDispatch();
+  const { isDemo } = useSelector((store) => store.user);
 
   // fUNCTIONS TO CREATE
   const onToggle = () => {
@@ -36,11 +49,25 @@ const TaskRow = ({ task }) => {
       ...task,
       status: task.status === "COMPLETED" ? "PENDING" : "COMPLETED",
     };
-
-    dispatch(updateDemoTask(newTask));
+    if (isDemo) {
+      dispatch(updateDemoTask(newTask));
+    } else {
+      dispatch(updateTask(newTask));
+    }
   };
-  const onEdit = () => {};
-  const onDelete = () => {};
+  const onEdit = () => {
+    dispatch(setEditTask(true));
+    dispatch(setModalTask(task));
+    dispatch(setModalOpen(true));
+  };
+  const onDelete = () => {
+    if (!window.confirm(`Delete “${task.title}”?`)) return;
+    if (isDemo) {
+      dispatch(deleteDemoTask(task));
+    } else {
+      dispatch(deleteTask(task.id));
+    }
+  };
   return (
     <article
       className={`task-row ${task.status === "COMPLETED" ? "task-done" : ""}`}

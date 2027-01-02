@@ -3,13 +3,18 @@ import { useSelector, useDispatch } from "react-redux";
 import { dateOffset } from "../utils/date";
 import { PRIORITIES, CATEGORIES, STATUSES } from "../utils/taskConstants";
 import { useState } from "react";
-import { setModalOpen } from "../features/userSlice";
-import { addTask } from "../features/tasksSlice";
-import { addSingleTask } from "../features/tasksSlice";
+import { setEditTask, setModalOpen } from "../features/userSlice";
+import {
+  addSingleTask,
+  updateDemoTask,
+  addTask,
+  setModalTask,
+  updateTask,
+} from "../features/tasksSlice";
 
 const TaskModal = () => {
   const { modalTask } = useSelector((store) => store.tasks);
-  const { isDemo } = useSelector((store) => store.user);
+  const { isDemo, editTask } = useSelector((store) => store.user);
   const dispatch = useDispatch();
   const task = modalTask;
 
@@ -26,6 +31,8 @@ const TaskModal = () => {
 
   const onClose = () => {
     dispatch(setModalOpen(false));
+    dispatch(setEditTask(false));
+    dispatch(setModalTask(null));
   };
 
   function submit(e) {
@@ -36,6 +43,13 @@ const TaskModal = () => {
       return;
     }
     if (isDemo) {
+      if (editTask) {
+        dispatch(updateDemoTask({ ...form, id: modalTask.id }));
+        dispatch(setEditTask(false));
+        dispatch(setModalOpen(false));
+        dispatch(setModalTask(null));
+        return;
+      }
       dispatch(
         addSingleTask({
           ...form,
@@ -45,9 +59,17 @@ const TaskModal = () => {
       );
       dispatch(setModalOpen(false));
       return;
+    } else {
+      if (editTask) {
+        dispatch(updateTask({ ...form, id: task.id }));
+        dispatch(setEditTask(false));
+        dispatch(setModalOpen(false));
+        dispatch(setModalTask(null));
+        return;
+      }
+      dispatch(addTask({ ...form }));
+      dispatch(setModalOpen(false));
     }
-    dispatch(addTask(form));
-    dispatch(setModalOpen(false));
   }
   return (
     <div

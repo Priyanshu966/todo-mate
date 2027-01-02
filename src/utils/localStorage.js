@@ -2,7 +2,7 @@ export const getItemsFromLocalStorage = (key) => {
   const result = localStorage.getItem(key);
 
   if (!result) {
-    return key === "user" || "token" ? null : [];
+    return key === "user" || key === "token" ? null : [];
   }
 
   return JSON.parse(result);

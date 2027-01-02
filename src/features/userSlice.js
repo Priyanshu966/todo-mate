@@ -16,6 +16,7 @@ const initialState = {
   activeView: "landing",
   modalOpen: false,
   mobileOpen: false,
+  editTask: false,
   toast: "",
 };
 
@@ -33,6 +34,18 @@ export const registerUser = createAsyncThunk(
   },
 );
 
+export const loginUser = createAsyncThunk(
+  "user/loginUser",
+  async (userData, thunkAPI) => {
+    try {
+      const response = await axios.post(url + "/login", userData);
+      return response.data;
+    } catch (error) {
+      return thunkAPI.rejectWithValue(error.response?.data || error.message);
+    }
+  },
+);
+
 const userSlice = createSlice({
   name: "user",
   initialState,
@@ -42,11 +55,13 @@ const userSlice = createSlice({
     },
     loginDemoUser: (state, action) => {
       state.user = action.payload;
-      state.isDemo = action.payload?.isDemo;
+      state.isDemo = true;
+      setItemsToLocalStorage("user", action.payload);
     },
     logoutUser: (state) => {
       state.user = null;
       state.token = null;
+      state.isDemo = false;
       setItemsToLocalStorage("user", null);
       setItemsToLocalStorage("token", null);
     },
@@ -56,9 +71,13 @@ const userSlice = createSlice({
     setMobileOpen: (state, action) => {
       state.mobileOpen = action.payload;
     },
+    setEditTask: (state, action) => {
+      state.editTask = action.payload;
+    },
   },
   extraReducers: (builder) => {
     builder
+      // For register User
       .addCase(registerUser.pending, (state) => {
         state.isLoading = true;
       })
@@ -67,11 +86,30 @@ const userSlice = createSlice({
         state.user = user;
         state.token = token;
         state.isLoading = false;
+        state.isDemo = false;
 
         setItemsToLocalStorage("user", user);
         setItemsToLocalStorage("token", token);
       })
       .addCase(registerUser.rejected, (state, { payload }) => {
+        state.isLoading = false;
+      })
+
+      // For login User
+      .addCase(loginUser.pending, (state) => {
+        state.isLoading = true;
+      })
+      .addCase(loginUser.fulfilled, (state, { payload }) => {
+        const { token, user } = payload;
+        state.user = user;
+        state.token = token;
+        state.isLoading = false;
+        state.isDemo = false;
+
+        setItemsToLocalStorage("user", user);
+        setItemsToLocalStorage("token", token);
+      })
+      .addCase(loginUser.rejected, (state, { payload }) => {
         state.isLoading = false;
       });
   },
@@ -83,5 +121,6 @@ export const {
   logoutUser,
   setMobileOpen,
   setModalOpen,
+  setEditTask,
 } = userSlice.actions;
 export default userSlice.reducer;

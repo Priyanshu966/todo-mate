@@ -3,7 +3,7 @@ import { useDispatch } from "react-redux";
 import { demoTasks, demoUser } from "../utils/demo";
 import { setItemsToLocalStorage } from "../utils/localStorage";
 import { loginDemoUser } from "../features/userSlice";
-import { setTasks } from "../features/tasksSlice";
+import { setTasks, getAllTasks } from "../features/tasksSlice";
 import { useNavigate } from "react-router";
 import { registerUser } from "../features/userSlice";
 
@@ -23,6 +23,7 @@ const AuthScreen = ({ onAuthenticate }) => {
   const submit = (e) => {
     e.preventDefault();
     dispatch(registerUser({ name: name, email: email, password: password }));
+    dispatch(getAllTasks());
   };
 
   const onDemo = () => {

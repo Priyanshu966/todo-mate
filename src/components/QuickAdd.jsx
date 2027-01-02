@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { Pencil, Plus, SlidersHorizontal } from "lucide-react";
 import { setModalOpen } from "../features/userSlice";
-import { addSingleTask } from "../features/tasksSlice";
+import { addSingleTask, addTask } from "../features/tasksSlice";
 import { dateOffset } from "../utils/date";
 
 const QuickAdd = () => {
@@ -31,6 +31,17 @@ const QuickAdd = () => {
           status: "PENDING",
           description: "",
           createdAt: Date.now(),
+        }),
+      );
+    } else {
+      dispatch(
+        addTask({
+          title: title,
+          priority: "MEDIUM",
+          dueDate: dateOffset(1),
+          category: "STUDY",
+          status: "PENDING",
+          description: "",
         }),
       );
     }
